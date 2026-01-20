@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Proposal Slides</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      color: #333;
+      text-align: center;
+    }
+    .slide {
+      display: none;
+      padding: 50px;
+    }
+    .active {
+      display: block;
+    }
+    h1 {
+      font-size: 40px;
+      color: #fff;
+      text-shadow: 2px 2px 10px #ff4081;
+    }
+    .teddy {
+      font-size: 100px;
+    }
+    button {
+      margin: 20px;
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ff4081;
+      color: #fff;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #c2185b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Teddy wishes -->
+  <div class="slide active" id="slide1">
+    <div class="teddy">🧸</div>
+    <h1>Happy Birthday My Love!</h1>
+    <button onclick="nextSlide(2)">Next ➡️</button>
+  </div>
+
+  <!-- Slide 2: Teddy asks -->
+  <div class="slide" id="slide2">
+    <div class="teddy">🧸</div>
+    <h1>Will you love me forever?</h1>
+    <button onclick="nextSlide(3)">Yes 💖</button>
+    <button onclick="nextSlide(4)">No 💔</button>
+  </div>
+
+  <!-- Slide 3: Happy Teddy -->
+  <div class="slide" id="slide3">
+    <div class="teddy">🧸🌸🎈</div>
+    <h1>Yay! I Love You Too 💋</h1>
+  </div>
+
+  <!-- Slide 4: Emotional Teddy (if No selected) -->
+  <div class="slide" id="slide4">
+    <div class="teddy">😢🧸</div>
+    <h1>Please give me another chance...</h1>
+    <button onclick="nextSlide(3)">Yes 💖</button>
+  </div>
+
+  <script>
+    function nextSlide(n) {
+      // Hide all slides
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      // Show selected slide
+      document.getElementById('slide' + n).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
